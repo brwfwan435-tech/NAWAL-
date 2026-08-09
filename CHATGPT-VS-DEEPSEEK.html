@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="دراسة مقارنة تقنية بين ChatGPT وDeepSeek من حيث النماذج، التفكير، الاستدلال، البرمجة، البحث، الأدوات والاستخدام الأكاديمي.">
+
+<title>ChatGPT × DeepSeek | دراسة مقارنة</title>
+
+<style>
+
+/* =========================
+   ROOT
+========================= */
+
+:root {
+
+    --dark: #0b1220;
+    --dark-2: #121c2e;
+    --dark-3: #1a2740;
+
+    --blue: #2563eb;
+    --blue-2: #3b82f6;
+    --blue-soft: #eff6ff;
+
+    --green: #10a37f;
+    --green-2: #13b889;
+    --green-soft: #ecfdf5;
+
+    --white: #ffffff;
+
+    --bg: #f5f7fb;
+    --bg-2: #f8fafc;
+
+    --text: #182230;
+    --muted: #667085;
+
+    --border: #e4e8ef;
+
+    --shadow:
+        0 20px 55px rgba(15, 23, 42, .08);
+
+    --shadow-hover:
+        0 28px 70px rgba(15, 23, 42, .13);
+
+    --radius: 26px;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    line-height: 1.8;
+
+    overflow-x: hidden;
+
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 76px;
+
+    z-index: 1000;
+
+    background:
+        rgba(255,255,255,.88);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom:
+        1px solid rgba(226,232,240,.85);
+
+    transition: .3s ease;
+
+}
+
+.navbar.scrolled {
+
+    box-shadow:
+        0 10px 35px rgba(15,23,42,.08);
+
+}
+
+.nav-inner {
+
+    width: min(1280px, 92%);
+
+    height: 100%;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    color: var(--dark);
+
+}
+
+.logo-mark {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 13px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--dark);
+
+    color: white;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 8px 20px rgba(15,23,42,.18);
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+.nav-links a {
+
+    position: relative;
+
+    padding: 25px 0;
+
+    transition: .25s ease;
+
+}
+
+.nav-links a:hover {
+
+    color: var(--blue);
+
+}
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 13px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--blue);
+
+    transition: .25s ease;
+
+}
+
+.nav-links a:hover::after {
+
+    width: 100%;
+
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+
+    min-height: 850px;
+
+    padding:
+        160px 20px
+        100px;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 12% 25%,
+            rgba(37,99,235,.13),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 88% 25%,
+            rgba(16,163,127,.12),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            180deg,
+            #fbfcfe,
+            #f5f7fb
+        );
+
+}
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(37,99,235,.08);
+
+    right: -220px;
+    top: 130px;
+
+}
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(16,163,127,.08);
+
+    left: -200px;
+    bottom: -180px;
+
+}
+
+.hero-inner {
+
+    width: min(1280px, 92%);
+
+    margin: auto;
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.eyebrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 15px;
+
+    border-radius: 999px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(15,23,42,.04);
+
+}
+
+.eyebrow span {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 0 5px rgba(16,163,127,.1);
+
+}
+
+.hero h1 {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    font-size:
+        clamp(48px, 8vw, 92px);
+
+    line-height: 1.02;
+
+    letter-spacing: -3px;
+
+    color: var(--dark);
+
+}
+
+.hero h1 .gradient {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--blue)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+.hero-description {
+
+    max-width: 780px;
+
+    margin: 30px auto 40px;
+
+    color: var(--muted);
+
+    font-size: 19px;
+
+    line-height: 2;
+
+}
+
+.hero-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+
+}
+
+.btn {
+
+    border: 0;
+
+    cursor: pointer;
+
+    padding: 15px 27px;
+
+    border-radius: 15px;
+
+    font-weight: 800;
+
+    transition: .3s ease;
+
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+.btn-primary {
+
+    background: var(--dark);
+
+    color: white;
+
+    box-shadow:
+        0 13px 30px rgba(15,23,42,.18);
+
+}
+
+.btn-secondary {
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    color: var(--dark);
+
+}
+
+
+/* =========================
+   GENERAL SECTION
+========================= */
+
+.section {
+
+    width: min(1280px, 92%);
+
+    margin: auto;
+
+    padding: 115px 0;
+
+}
+
+.section-heading {
+
+    max-width: 800px;
+
+    margin-bottom: 55px;
+
+}
+
+.section-label {
+
+    color: var(--blue);
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+}
+
+.section-heading h2 {
+
+    margin-top: 10px;
+
+    font-size:
+        clamp(35px, 5vw, 58px);
+
+    line-height: 1.18;
+
+    color: var(--dark);
+
+}
+
+.section-heading p {
+
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+}
+
+
+/* =========================
+   CORE COMPARISON
+========================= */
+
+.core-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        100px
+        1fr;
+
+    gap: 28px;
+
+    align-items: stretch;
+
+}
+
+.ai-card {
+
+    position: relative;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 30px;
+
+    padding: 34px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.ai-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 4px;
+
+}
+
+.chatgpt::before {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            #42d3a9
+        );
+
+}
+
+.deepseek::before {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            #60a5fa
+        );
+
+}
+
+.ai-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        var(--shadow-hover);
+
+}
+
+.ai-visual {
+
+    height: 230px;
+
+    border-radius: 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 28px;
+
+    overflow: hidden;
+
+}
+
+.chatgpt .ai-visual {
+
+    color: var(--green);
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(16,163,127,.18),
+            transparent 62%
+        ),
+
+        #f2fbf8;
+
+}
+
+.deepseek .ai-visual {
+
+    color: var(--blue);
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(37,99,235,.17),
+            transparent 62%
+        ),
+
+        #f1f6ff;
+
+}
+
+.ai-visual svg {
+
+    width: 155px;
+    height: 155px;
+
+    transition:
+        transform .5s ease;
+
+    filter:
+        drop-shadow(
+            0 15px 20px rgba(15,23,42,.08)
+        );
+
+}
+
+.ai-card:hover .ai-visual svg {
+
+    transform:
+        scale(1.08)
+        rotate(2deg);
+
+}
+
+.ai-name {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+.ai-name h3 {
+
+    font-size: 32px;
+
+    color: var(--dark);
+
+}
+
+.system-tag {
+
+    padding: 6px 10px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: .7px;
+
+    background: #f1f5f9;
+
+    color: #64748b;
+
+}
+
+.chatgpt .system-tag {
+
+    color: var(--green);
+
+    background:
+        var(--green-soft);
+
+}
+
+.deepseek .system-tag {
+
+    color: var(--blue);
+
+    background:
+        var(--blue-soft);
+
+}
+
+.ai-card > p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 2;
+
+}
+
+.ai-card ul {
+
+    list-style: none;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid var(--border);
+
+}
+
+.ai-card li {
+
+    position: relative;
+
+    padding-right: 28px;
+
+    margin-bottom: 12px;
+
+    color: #344054;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.ai-card li::before {
+
+    content: "✓";
+
+    position: absolute;
+
+    right: 0;
+
+    top: 1px;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+}
+
+.chatgpt li::before {
+
+    color: var(--green);
+
+    background:
+        var(--green-soft);
+
+}
+
+.deepseek li::before {
+
+    color: var(--blue);
+
+    background:
+        var(--blue-soft);
+
+}
+
+
+/* =========================
+   VS
+========================= */
+
+.vs-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+}
+
+.comparison-line {
+
+    width: 2px;
+
+    height: 100px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            #cbd5e1,
+            transparent
+        );
+
+}
+
+.vs {
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--dark);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 15px 35px rgba(15,23,42,.2);
+
+}
+
+
+/* =========================
+   CORE EXPLANATION
+========================= */
+
+.explanation {
+
+    margin-top: 40px;
+
+    padding: 35px 40px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dark),
+            var(--dark-3)
+        );
+
+    color: #dce5f1;
+
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.14);
+
+    font-size: 16px;
+
+}
+
+.explanation strong {
+
+    color: #7dd3fc;
+
+}
+
+
+/* =========================
+   DIFFERENCE CARDS
+========================= */
+
+.difference-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.difference-card {
+
+    padding: 30px;
+
+    border:
+        1px solid var(--border);
+
+    background: white;
+
+    border-radius: 23px;
+
+    transition: .3s ease;
+
+}
+
+.difference-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+.difference-number {
+
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: var(--blue-soft);
+
+    color: var(--blue);
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    margin-bottom: 20px;
+
+}
+
+.difference-card h3 {
+
+    color: var(--dark);
+
+    font-size: 20px;
+
+    margin-bottom: 10px;
+
+}
+
+.difference-card p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 25px;
+
+    background: white;
+
+    box-shadow: var(--shadow);
+
+}
+
+table {
+
+    width: 100%;
+
+    min-width: 900px;
+
+    border-collapse: collapse;
+
+}
+
+th,
+td {
+
+    padding: 23px 25px;
+
+    text-align: right;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+th {
+
+    background: #f8fafc;
+
+    color: var(--dark);
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+}
+
+th:nth-child(2) {
+
+    color: var(--green);
+
+}
+
+th:nth-child(3) {
+
+    color: var(--blue);
+
+}
+
+td {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    vertical-align: top;
+
+}
+
+td:first-child {
+
+    color: var(--dark);
+
+    font-weight: 900;
+
+    width: 22%;
+
+}
+
+tr:last-child td {
+
+    border-bottom: 0;
+
+}
+
+tr:hover td {
+
+    background: #fafbfc;
+
+}
+
+
+/* =========================
+   CAPABILITIES
+========================= */
+
+.features {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.feature {
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 23px;
+
+    padding: 30px;
+
+    transition: .3s ease;
+
+}
+
+.feature:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+.feature-number {
+
+    color: var(--blue);
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+
+}
+
+.feature h3 {
+
+    color: var(--dark);
+
+    font-size: 20px;
+
+    margin-bottom: 9px;
+
+}
+
+.feature p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================
+   INTERACTIVE TEST
+========================= */
+
+.test-section {
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dark),
+            #17243a
+        );
+
+    color: white;
+
+}
+
+.test-inner {
+
+    width: min(1280px, 92%);
+
+    margin: auto;
+
+    padding: 115px 0;
+
+}
+
+.test-heading {
+
+    max-width: 800px;
+
+    margin-bottom: 45px;
+
+}
+
+.test-heading span {
+
+    color: #60a5fa;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+}
+
+.test-heading h2 {
+
+    font-size:
+        clamp(35px, 5vw, 58px);
+
+    line-height: 1.15;
+
+    margin-top: 10px;
+
+}
+
+.test-heading p {
+
+    margin-top: 15px;
+
+    color: #aebbd0;
+
+}
+
+.question-box {
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    border-radius: 28px;
+
+    padding: 35px;
+
+}
+
+.question {
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+
+}
+
+.choice {
+
+    width: 100%;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    background:
+        rgba(255,255,255,.035);
+
+    color: white;
+
+    padding: 17px 20px;
+
+    border-radius: 15px;
+
+    margin-top: 11px;
+
+    cursor: pointer;
+
+    text-align: right;
+
+    transition: .25s ease;
+
+}
+
+.choice:hover {
+
+    background:
+        rgba(255,255,255,.09);
+
+    border-color:
+        rgba(255,255,255,.25);
+
+    transform:
+        translateX(-3px);
+
+}
+
+.result {
+
+    display: none;
+
+    margin-top: 22px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    color: #dce5f1;
+
+}
+
+
+/* =========================
+   NEWS
+========================= */
+
+.news-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.news-card {
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 23px;
+
+    padding: 30px;
+
+    transition: .3s ease;
+
+}
+
+.news-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+.news-date {
+
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    background: var(--blue-soft);
+
+    color: var(--blue);
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+}
+
+.news-card h3 {
+
+    margin: 15px 0 10px;
+
+    color: var(--dark);
+
+    font-size: 20px;
+
+}
+
+.news-card p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================
+   CONCLUSION
+========================= */
+
+.conclusion {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.conclusion h2 {
+
+    margin-top: 12px;
+
+    font-size:
+        clamp(35px, 5vw, 58px);
+
+    line-height: 1.2;
+
+    color: var(--dark);
+
+}
+
+.conclusion p {
+
+    margin-top: 20px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    line-height: 2;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: white;
+
+    border-top:
+        1px solid var(--border);
+
+    text-align: center;
+
+    padding: 38px 20px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+footer strong {
+
+    color: var(--dark);
+
+}
+
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+
+}
+
+.reveal.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 950px) {
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .hero {
+
+        min-height: auto;
+
+        padding-top: 145px;
+
+    }
+
+    .core-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .vs-container {
+
+        flex-direction: row;
+
+        width: 100%;
+
+    }
+
+    .comparison-line {
+
+        width: 90px;
+
+        height: 2px;
+
+        background:
+            linear-gradient(
+                to right,
+                transparent,
+                #cbd5e1,
+                transparent
+            );
+
+    }
+
+    .difference-grid,
+    .features,
+    .news-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .hero {
+
+        padding:
+            125px 15px
+            80px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 48px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .hero-description {
+
+        font-size: 16px;
+
+    }
+
+    .hero-actions {
+
+        flex-direction: column;
+
+    }
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+    .section,
+    .test-inner {
+
+        padding:
+            80px 0;
+
+    }
+
+    .section-heading {
+
+        margin-bottom: 35px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 35px;
+
+    }
+
+    .ai-card {
+
+        padding: 23px;
+
+    }
+
+    .ai-visual {
+
+        height: 190px;
+
+    }
+
+    .ai-visual svg {
+
+        width: 125px;
+        height: 125px;
+
+    }
+
+    .difference-grid,
+    .features,
+    .news-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .explanation {
+
+        padding: 25px;
+
+    }
+
+    .question-box {
+
+        padding: 23px;
+
+    }
+
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar" id="navbar">
+
+    <div class="nav-inner">
+
+        <a href="#" class="logo">
+
+            <span class="logo-mark">
+                AI
+            </span>
+
+            AI Comparative Study
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="#difference">
+                الفرق الجوهري
+            </a>
+
+            <a href="#comparison">
+                المقارنة
+            </a>
+
+            <a href="#capabilities">
+                القدرات
+            </a>
+
+            <a href="#test">
+                اختبر المقارنة
+            </a>
+
+            <a href="#news">
+                الأخبار
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-inner reveal">
+
+        <div class="eyebrow">
+
+            <span></span>
+
+            دراسة تقنية مقارنة
+
+        </div>
+
+
+        <h1>
+
+            ChatGPT
+
+            <span class="gradient">
+                ×
+            </span>
+
+            DeepSeek
+
+            <br>
+
+            ما الفرق الجوهري؟
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            مقارنة تقنية لا تبحث عن إجابة سطحية لسؤال
+            «من الأفضل؟»، بل تحاول فهم الاختلاف الحقيقي
+            بين المنظومتين من حيث النماذج، الاستدلال،
+            الأدوات، البحث، البرمجة وطريقة الاستخدام.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a href="#difference"
+               class="btn btn-primary">
+
+                اكتشف الفرق
+
+            </a>
+
+
+            <a href="#comparison"
+               class="btn btn-secondary">
+
+                شاهد المقارنة
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section reveal"
+         id="difference">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            THE CORE DIFFERENCE
+        </span>
+
+        <h2>
+            الفرق الجوهري يبدأ من
+            طبيعة المنظومة نفسها.
+        </h2>
+
+        <p>
+
+            ChatGPT وDeepSeek ليسا مجرد اسمين لنموذجين
+            متطابقين. المقارنة الدقيقة تحتاج إلى الفصل
+            بين المنتج، النموذج، الأدوات، البحث، والسياق
+            الذي يعمل فيه الذكاء الاصطناعي.
+
+        </p>
+
+    </div>
+
+
+    <div class="core-grid">
+
+
+        <article class="ai-card chatgpt">
+
+            <div class="ai-visual">
+
+                <svg viewBox="0 0 100 100"
+                     aria-label="ChatGPT">
+
+                    <circle
+                        cx="50"
+                        cy="50"
+                        r="48"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        opacity=".15"/>
+
+                    <path
+                        d="M35 30
+                           C25 35 25 48 34 54
+                           C27 63 32 76 43 78
+                           C48 88 62 88 69 79
+                           C81 78 87 65 80 56
+                           C86 47 81 34 70 32
+                           C65 21 50 20 44 29
+                           C41 29 38 29 35 30Z"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="5"
+
+                        stroke-linecap="round"
+
+                        stroke-linejoin="round"/>
+
+
+                    <path
+                        d="M44 29
+                           L57 38
+                           L70 32
+                           M57 38
+                           L57 53
+                           M57 53
+                           L69 61
+                           M57 53
+                           L44 61
+                           M44 61
+                           L34 54
+                           M44 61
+                           L43 78"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="5"
+
+                        stroke-linecap="round"
+
+                        stroke-linejoin="round"/>
+
+                </svg>
+
+            </div>
+
+
+            <div class="ai-name">
+
+                <h3>
+                    ChatGPT
+                </h3>
+
+                <span class="system-tag">
+                    AI ASSISTANT
+                </span>
+
+            </div>
+
+
+            <p>
+
+                منظومة مساعد ذكاء اصطناعي حواري من OpenAI،
+                تجمع بين النماذج اللغوية وواجهة المحادثة
+                والأدوات والقدرات المختلفة بحسب الخطة
+                والإعدادات المتاحة.
+
+            </p>
+
+
+            <ul>
+
+                <li>
+                    محادثة متعددة الخطوات والسياق
+                </li>
+
+                <li>
+                    تحليل وكتابة وتلخيص
+                </li>
+
+                <li>
+                    برمجة وحل المشكلات
+                </li>
+
+                <li>
+                    التعامل مع الملفات والبيانات بحسب الأدوات
+                </li>
+
+                <li>
+                    البحث على الويب عند توفره
+                </li>
+
+            </ul>
+
+        </article>
+
+
+        <div class="vs-container">
+
+            <div class="comparison-line"></div>
+
+            <div class="vs">
+                VS
+            </div>
+
+            <div class="comparison-line"></div>
+
+        </div>
+
+
+        <article class="ai-card deepseek">
+
+            <div class="ai-visual">
+
+                <svg viewBox="0 0 100 100"
+                     aria-label="DeepSeek">
+
+                    <circle
+                        cx="50"
+                        cy="50"
+                        r="48"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        opacity=".15"/>
+
+
+                    <path
+                        d="M24 59
+                           C28 38 45 26 61 30
+                           C72 32 79 40 80 51
+                           C88 56 86 69 77 73
+                           C68 82 50 82 39 76
+                           C29 76 22 69 24 59Z"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="5"
+
+                        stroke-linecap="round"/>
+
+
+                    <circle
+                        cx="45"
+                        cy="51"
+                        r="4"
+                        fill="currentColor"/>
+
+                    <circle
+                        cx="65"
+                        cy="51"
+                        r="4"
+                        fill="currentColor"/>
+
+
+                    <path
+                        d="M43 64
+                           C49 69 59 69 66 63"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="4"
+
+                        stroke-linecap="round"/>
+
+
+                    <path
+                        d="M30 42
+                           C21 32 18 24 22 18"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="4"
+
+                        stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+
+            <div class="ai-name">
+
+                <h3>
+                    DeepSeek
+                </h3>
+
+                <span class="system-tag">
+                    AI MODELS
+                </span>
+
+            </div>
+
+
+            <p>
+
+                عائلة نماذج ذكاء اصطناعي طورتها DeepSeek،
+                وتشمل نماذج عامة ونماذج موجهة لمهام التفكير
+                والاستدلال، مع اهتمام واضح بالبرمجة
+                والرياضيات والكفاءة.
+
+            </p>
+
+
+            <ul>
+
+                <li>
+                    نماذج عامة ونماذج موجهة للتفكير
+                </li>
+
+                <li>
+                    تركيز قوي على الاستدلال
+                </li>
+
+                <li>
+                    قدرات في البرمجة والرياضيات
+                </li>
+
+                <li>
+                    إمكانية الاستخدام عبر واجهات مختلفة
+                </li>
+
+                <li>
+                    خيارات نماذج مناسبة للمطورين
+                </li>
+
+            </ul>
+
+        </article>
+
+    </div>
+
+
+    <div class="explanation">
+
+        <strong>
+            الفرق الجوهري:
+        </strong>
+
+        <br><br>
+
+        لا يمكن اختزال المقارنة في أن ChatGPT «أذكى»
+        أو أن DeepSeek «أفضل في التفكير».
+
+        المقارنة الصحيحة تنظر إلى
+        <strong>
+            النموذج المستخدم، طريقة الاستدلال،
+            الأدوات المتاحة، الوصول إلى المعلومات،
+            والسياق الذي تُنفذ فيه المهمة.
+        </strong>
+
+        <br><br>
+
+        لذلك قد يتفوق أحدهما في مهمة معينة،
+        بينما يكون الآخر أكثر ملاءمة لمهمة مختلفة.
+
+    </div>
+
+</section>
+
+
+<section class="section reveal">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            WHAT REALLY CHANGES?
+        </span>
+
+        <h2>
+            أين يوجد الاختلاف الحقيقي؟
+        </h2>
+
+        <p>
+            هذه هي المحاور التي يجب أن نعتمد عليها
+            عندما نقارن بين النظامين بشكل علمي.
+        </p>
+
+    </div>
+
+
+    <div class="difference-grid">
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                01
+            </div>
+
+            <h3>
+                النموذج
+            </h3>
+
+            <p>
+                الاسم التجاري لا يحدد وحده قدرات النظام.
+                المهم هو النموذج المستخدم وإصداره
+                وطريقة تشغيله.
+            </p>
+
+        </article>
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                02
+            </div>
+
+            <h3>
+                الاستدلال
+            </h3>
+
+            <p>
+                بعض النماذج مصممة أو مهيأة للتعامل
+                مع المسائل متعددة الخطوات والاستدلال
+                بشكل أعمق.
+            </p>
+
+        </article>
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                03
+            </div>
+
+            <h3>
+                الأدوات
+            </h3>
+
+            <p>
+                قدرة النموذج شيء، والأدوات التي يستطيع
+                استخدامها شيء آخر؛ مثل البحث والملفات
+                وتحليل البيانات.
+            </p>
+
+        </article>
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                04
+            </div>
+
+            <h3>
+                المعلومات الحديثة
+            </h3>
+
+            <p>
+                المعرفة الداخلية للنموذج ليست بديلًا
+                دائمًا عن البحث في مصادر حديثة
+                عند التعامل مع الأخبار والأحداث.
+            </p>
+
+        </article>
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                05
+            </div>
+
+            <h3>
+                البرمجة
+            </h3>
+
+            <p>
+                كلا النظامين قادر على البرمجة،
+                لكن الأداء يتغير بحسب النموذج،
+                السياق، وطبيعة المهمة.
+            </p>
+
+        </article>
+
+
+        <article class="difference-card">
+
+            <div class="difference-number">
+                06
+            </div>
+
+            <h3>
+                تجربة المستخدم
+            </h3>
+
+            <p>
+                واجهة الاستخدام، سهولة الوصول إلى الأدوات
+                وسير العمل عوامل مهمة عند اختيار النظام.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="section reveal"
+         id="comparison">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            DIRECT COMPARISON
+        </span>
+
+        <h2>
+            مقارنة مباشرة
+        </h2>
+
+        <p>
+            ملخص لأهم الفروق العملية بين التجربتين.
+        </p>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        المعيار
+                    </th>
+
+                    <th>
+                        ChatGPT
+                    </th>
+
+                    <th>
+                        DeepSeek
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        الجهة المطورة
+                    </td>
+
+                    <td>
+                        OpenAI
+                    </td>
+
+                    <td>
+                        DeepSeek
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        طبيعة النظام
+                    </td>
+
+                    <td>
+                        منتج مساعد حواري ومنظومة
+                        تعتمد على نماذج وأدوات متعددة.
+                    </td>
+
+                    <td>
+                        عائلة نماذج ذكاء اصطناعي
+                        مع واجهات وخدمات للاستخدام.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        الاستدلال
+                    </td>
+
+                    <td>
+                        يعتمد على النموذج ووضع التشغيل
+                        والقدرات المتاحة.
+                    </td>
+
+                    <td>
+                        تضم العائلة نماذج موجهة
+                        للتفكير والاستدلال.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        البحث
+                    </td>
+
+                    <td>
+                        يمكن أن يتضمن البحث على الويب
+                        ضمن التجربة المتاحة.
+                    </td>
+
+                    <td>
+                        تختلف قدرات البحث بحسب
+                        المنتج أو الواجهة المستخدمة.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        البرمجة
+                    </td>
+
+                    <td>
+                        قوي في كتابة الكود،
+                        التحليل، التصحيح وشرح البرامج.
+                    </td>
+
+                    <td>
+                        قوي في البرمجة، مع اهتمام
+                        واضح بمهام الاستدلال البرمجي.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        الرياضيات
+                    </td>
+
+                    <td>
+                        مناسب للحل والشرح والتحليل
+                        بحسب النموذج المستخدم.
+                    </td>
+
+                    <td>
+                        أداء قوي في مسائل الرياضيات
+                        والاستدلال بحسب النموذج.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        الملفات والبيانات
+                    </td>
+
+                    <td>
+                        يمكن أن تتوفر أدوات لتحليل
+                        الملفات والبيانات.
+                    </td>
+
+                    <td>
+                        تعتمد الإمكانيات على الواجهة
+                        والنموذج والخدمة المستخدمة.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        الاستخدام الأكاديمي
+                    </td>
+
+                    <td>
+                        شرح، تلخيص، تحليل، كتابة،
+                        برمجة وبحث.
+                    </td>
+
+                    <td>
+                        شرح، استدلال، رياضيات،
+                        برمجة وتحليل.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="section reveal"
+         id="capabilities">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            CAPABILITIES
+        </span>
+
+        <h2>
+            ماذا تستطيع أن تفعل بهما؟
+        </h2>
+
+        <p>
+            الاستخدام الفعلي أهم من المقارنة النظرية.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                01 / LEARNING
+            </div>
+
+            <h3>
+                التعلم والشرح
+            </h3>
+
+            <p>
+                شرح المفاهيم، تبسيط الدروس،
+                إنشاء أمثلة وأسئلة ومراجعة المعلومات.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                02 / CODE
+            </div>
+
+            <h3>
+                البرمجة
+            </h3>
+
+            <p>
+                كتابة البرامج، تحليل الأخطاء،
+                شرح الخوارزميات وتطوير الحلول.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                03 / REASONING
+            </div>
+
+            <h3>
+                الاستدلال
+            </h3>
+
+            <p>
+                التعامل مع المشكلات التي تحتاج
+                إلى عدة خطوات وتحليل منطقي.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                04 / RESEARCH
+            </div>
+
+            <h3>
+                البحث
+            </h3>
+
+            <p>
+                عند توفر أدوات البحث، يمكن استخدام
+                النظام للوصول إلى معلومات حديثة.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                05 / WRITING
+            </div>
+
+            <h3>
+                الكتابة
+            </h3>
+
+            <p>
+                إنشاء النصوص، إعادة الصياغة،
+                التلخيص، التنظيم والتحرير.
+            </p>
+
+        </article>
+
+
+        <article class="feature">
+
+            <div class="feature-number">
+                06 / API
+            </div>
+
+            <h3>
+                التطوير والتكامل
+            </h3>
+
+            <p>
+                يمكن للمطورين استخدام واجهات API
+                لدمج نماذج الذكاء الاصطناعي في التطبيقات.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="test-section reveal"
+         id="test">
+
+    <div class="test-inner">
+
+        <div class="test-heading">
+
+            <span>
+                INTERACTIVE TEST
+            </span>
+
+            <h2>
+                اختبر فهمك للمقارنة.
+            </h2>
+
+            <p>
+                السؤال هنا لا يبحث عن «الفائز»،
+                بل عن العامل الذي يجب التفكير فيه
+                قبل اختيار أداة الذكاء الاصطناعي.
+            </p>
+
+        </div>
+
+
+        <div class="question-box">
+
+            <div class="question">
+
+                تريد حل مسألة معقدة متعددة الخطوات.
+                ما الطريقة الصحيحة لاختيار الأداة؟
+
+            </div>
+
+
+            <button class="choice"
+                    onclick="showResult('model')">
+
+                أختار بناءً على النموذج ووضع
+                الاستدلال والأداء في المهمة المطلوبة.
+
+            </button>
+
+
+            <button class="choice"
+                    onclick="showResult('name')">
+
+                أختار النظام الذي أعتقد أن اسمه
+                مشهور أكثر.
+
+            </button>
+
+
+            <button class="choice"
+                    onclick="showResult('both')">
+
+                أقارن نتائج النموذجين على نفس المهمة
+                وأختار الأنسب بناءً على النتيجة.
+
+            </button>
+
+
+            <div id="result"
+                 class="result">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section reveal"
+         id="news">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            AI NEWS
+        </span>
+
+        <h2>
+            الأخبار والتطورات
+        </h2>
+
+        <p>
+            مساحة مخصصة لتحديث الصفحة عند ظهور
+            نماذج أو أدوات أو تقنيات جديدة.
+        </p>
+
+    </div>
+
+
+    <div class="news-grid">
+
+
+        <article class="news-card">
+
+            <span class="news-date">
+                AI / 2026
+            </span>
+
+            <h3>
+                المنافسة تتجه نحو المنظومات
+            </h3>
+
+            <p>
+                لم تعد المنافسة بين نماذج لغوية فقط،
+                بل أصبحت تشمل الأدوات والبحث والوكلاء
+                وسير العمل وتجربة المستخدم.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <span class="news-date">
+                MODELS
+            </span>
+
+            <h3>
+                تطور نماذج الاستدلال
+            </h3>
+
+            <p>
+                أصبحت نماذج التفكير والاستدلال عنصرًا
+                مهمًا في حل المشكلات متعددة الخطوات
+                والرياضيات والبرمجة.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <span class="news-date">
+                TECHNOLOGY
+            </span>
+
+            <h3>
+                الذكاء الاصطناعي يتجه إلى الأدوات
+            </h3>
+
+            <p>
+                أصبحت قيمة النظام مرتبطة ليس بالنموذج
+                فقط، وإنما بما يستطيع النموذج الوصول
+                إليه واستخدامه لتنفيذ المهمة.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="section reveal">
+
+    <div class="conclusion">
+
+        <span class="section-label">
+            FINAL INSIGHT
+        </span>
+
+        <h2>
+            السؤال ليس:
+            من الأفضل؟
+        </h2>
+
+        <p>
+
+            السؤال الأكثر دقة هو:
+
+            <strong>
+                أي نموذج وأي أدوات وأي تجربة
+                تناسب المهمة التي أريد تنفيذها؟
+            </strong>
+
+            لأن أداء الذكاء الاصطناعي يتأثر بالنموذج،
+            والسياق، والأدوات، وطريقة صياغة الطلب،
+            وطبيعة المهمة نفسها.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        دراسة مقارنة في تقنيات الذكاء الاصطناعي
+    </p>
+
+    <p style="margin-top:9px;">
+
+        <strong>
+            إعداد وتصميم: المهندسة نوال حسين فروان
+        </strong>
+
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+const observer =
+    new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: .12
+        }
+
+    );
+
+
+revealElements.forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+const navbar =
+    document.getElementById("navbar");
+
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 20) {
+
+        navbar.classList.add("scrolled");
+
+    } else {
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+});
+
+
+/* =========================
+   INTERACTIVE TEST
+========================= */
+
+function showResult(type) {
+
+    const result =
+        document.getElementById("result");
+
+    result.style.display = "block";
+
+
+    if (type === "model") {
+
+        result.innerHTML = `
+
+            <strong>إجابة صحيحة.</strong>
+
+            <br><br>
+
+            لا يكفي اسم المنصة.
+            يجب النظر إلى النموذج المستخدم،
+            ووضع الاستدلال، والأدوات المتاحة،
+            ومدى ملاءمتها للمهمة.
+
+        `;
+
+    }
+
+
+    else if (type === "name") {
+
+        result.innerHTML = `
+
+            <strong>ليست الطريقة الأدق.</strong>
+
+            <br><br>
+
+            الشهرة لا تعني أن النظام سيكون
+            الأفضل لكل مهمة. المقارنة يجب أن
+            تعتمد على النموذج والقدرات والنتيجة.
+
+        `;
+
+    }
+
+
+    else {
+
+        result.innerHTML = `
+
+            <strong>إجابة ممتازة.</strong>
+
+            <br><br>
+
+            اختبار النظامين على نفس المهمة
+            ومقارنة النتائج من أكثر الطرق
+            عملية عندما يكون ذلك ممكنًا.
+
+        `;
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
